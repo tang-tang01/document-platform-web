@@ -1,0 +1,11 @@
+Flask==3.0.0
+PyMuPDF>=1.23.0
+python-docx==1.1.0
+Pillow==10.1.0
+pdf2image==1.16.3
+Werkzeug==3.0.1
+gunicorn>=20.1.0
+# 高质量转换库（可选，建议安装以获得最佳效果）
+# pdf2docx>=0.5.8  # PDF转Word高质量转换
+# docx2pdf>=0.1.8  # Word转PDF高质量转换（Windows需要Microsoft Word）
+

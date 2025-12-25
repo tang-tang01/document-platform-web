@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>图片处理 - 全能文档处理平台</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-gradient-primary">
+        <div class="container">
+            <a class="navbar-brand" href="/main">
+                <i class="bi bi-file-earmark-text"></i> 全能文档处理平台
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/main"><i class="bi bi-house"></i> 首页</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pdf-to-word"><i class="bi bi-file-pdf"></i> PDF转Word</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/word-to-pdf"><i class="bi bi-file-word"></i> Word转PDF</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/image-process"><i class="bi bi-image"></i> 图片处理</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pdf-merge"><i class="bi bi-files"></i> PDF合并</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/pdf-split"><i class="bi bi-scissors"></i> PDF拆分</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容 -->
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="page-header mb-4">
+                    <h1 class="display-5 fw-bold"><i class="bi bi-image text-info"></i> 图片处理</h1>
+                    <p class="text-muted">支持格式转换、压缩、尺寸调整等多种图片处理功能</p>
+                </div>
+
+                <div class="card shadow-lg border-0">
+                    <div class="card-body p-5">
+                        <!-- 文件上传区域 -->
+                        <div class="upload-area-modern" id="imageUpload">
+                            <div class="upload-icon">
+                                <i class="bi bi-cloud-upload"></i>
+                            </div>
+                            <h4 class="mt-3">拖放图片文件到此处</h4>
+                            <p class="text-muted mb-4">或点击下方按钮选择文件（支持JPG、PNG、WebP等格式）</p>
+                            <input type="file" id="imageFile" accept="image/*" class="d-none">
+                            <button class="btn btn-info btn-lg" onclick="document.getElementById('imageFile').click()">
+                                <i class="bi bi-folder2-open"></i> 选择图片文件
+                            </button>
+                            <div id="imageFileInfo" class="mt-3 d-none">
+                                <div class="alert alert-info">
+                                    <i class="bi bi-image"></i> <span id="imageFileName"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 处理参数 -->
+                        <div class="card mt-4 bg-light">
+                            <div class="card-body">
+                                <h5 class="card-title mb-4"><i class="bi bi-sliders"></i> 处理参数</h5>
+                                <div class="row g-3">
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold">目标格式</label>
+                                        <select class="form-select form-select-lg" id="imageFormat">
+                                            <option value="jpg">JPG</option>
+                                            <option value="png">PNG</option>
+                                            <option value="webp">WebP</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold">质量 <span id="qualityValue">85</span></label>
+                                        <input type="range" class="form-range" id="imageQuality" min="1" max="100" value="85">
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="form-label fw-bold">最大尺寸</label>
+                                        <input type="text" class="form-control form-control-lg" id="imageMaxSize" placeholder="如: 1920x1080">
+                                        <small class="text-muted">留空则不调整尺寸</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 生成按钮 -->
+                        <div class="text-center mt-4">
+                            <button class="btn btn-info btn-lg px-5" id="processImageBtn" disabled>
+                                <i class="bi bi-magic"></i> 生成处理后的图片
+                            </button>
+                        </div>
+
+                        <!-- 进度条 -->
+                        <div id="imageProgress" class="progress mt-4 d-none" style="height: 30px;">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated bg-info" role="progressbar" style="width: 0%">
+                                <span class="progress-text">处理中...</span>
+                            </div>
+                        </div>
+
+                        <!-- 结果显示 -->
+                        <div id="imageResult" class="mt-4"></div>
+                    </div>
+                </div>
+
+                <!-- 使用说明 -->
+                <div class="card mt-4 border-0 bg-light">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-info-circle"></i> 使用说明</h5>
+                        <ul class="mb-0">
+                            <li>支持JPG、PNG、WebP、GIF、BMP等常见图片格式</li>
+                            <li>质量范围：1-100，数值越大质量越好但文件越大</li>
+                            <li>尺寸格式：宽度x高度，如1920x1080</li>
+                            <li>处理完成后会自动下载文件</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/image-process.js') }}"></script>
+</body>
+</html>
+

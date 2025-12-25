@@ -1,0 +1,53 @@
+PythonAnywhere 部署检查清单
+============================
+
+部署前准备：
+□ 项目文件完整（app.py, requirements.txt, templates/, static/）
+□ 代码已测试通过
+□ 已阅读部署指南
+
+第一步：注册账号
+□ 已注册PythonAnywhere账号
+□ 已记住用户名
+
+第二步：上传项目
+□ 项目文件已上传（Git或手动）
+□ 已记住项目路径：/home/yourusername/项目目录名
+
+第三步：安装依赖
+□ 已创建虚拟环境
+□ 已安装requirements.txt中的依赖
+□ 已安装pdf2docx（pip install --user pdf2docx）
+□ 已安装LibreOffice（sudo apt-get install -y libreoffice）
+
+第四步：创建Web应用
+□ 已创建Web应用
+□ 已选择Python 3.10
+
+第五步：配置WSGI
+□ 已编辑WSGI文件
+□ 已修改项目路径为实际路径
+□ 已保存WSGI文件
+
+第六步：配置静态文件
+□ 已添加静态文件映射
+□ URL: /static/
+□ Directory: /home/yourusername/项目目录名/static/
+
+第七步：重新加载
+□ 已点击Reload按钮
+□ 显示"Your web app is reloaded"
+
+第八步：测试
+□ 网站可以访问
+□ 显示登录页面
+□ 登录功能正常（密码：001888）
+□ PDF转Word功能正常
+□ Word转PDF功能正常
+□ 图片处理功能正常
+□ PDF合并功能正常
+□ PDF拆分功能正常
+
+完成！
+网站地址：https://yourusername.pythonanywhere.com
+
